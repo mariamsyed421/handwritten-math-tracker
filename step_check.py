@@ -44,6 +44,8 @@ def check_solution(lines, lowest_confs, threshold=CONF_THRESHOLD):
     """
     labels = []
     prev_sols = None
+    prev_i = None  # which step we're comparing against
+    
     for i, (text, conf) in enumerate(zip(lines, lowest_confs)):
         eq = parse_step(text)
         sols = solutions(eq) if eq is not None else None
@@ -53,10 +55,15 @@ def check_solution(lines, lowest_confs, threshold=CONF_THRESHOLD):
             continue  # keep comparing against the last readable step
         if prev_sols is None or sols == prev_sols:
             labels.append("OK")
-        elif conf < threshold:
+        elif conf >= threshold and lowest_confs[prev_i] >= threshold:
+            labels.append(f"likely STUDENT error (inconsistent, high confidence {conf:.2f})")
+        elif conf < lowest_confs[prev_i]:
             labels.append(f"likely OCR error (inconsistent, low confidence {conf:.2f})")
             continue  # don't trust a misread step; compare the next step to the last good one
         else:
-            labels.append(f"likely STUDENT error (inconsistent, high confidence {conf:.2f})")
+            labels[prev_i] = f"likely OCR error (inconsistent, low confidence {lowest_confs[prev_i]:.2f})"
+            labels.append("OK")  # earlier step was less trusted, blame it instead
         prev_sols = sols
+        prev_i = i
     return labels
+

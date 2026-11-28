@@ -5,6 +5,7 @@
 # and saves everything to results.csv
 # usage: put all photos in data/ (e.g. 1.jpg, 2.jpg, ... 20.jpg), then run: python read_lines.py
 
+
 import glob  # python library for finding files that match a pattern
 import re  # for sorting line_2 before line_10
 import csv  # for saving results.csv
@@ -14,6 +15,7 @@ from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 from PIL import Image
 from cleanup import clean  # our function to fix common mistakes and remove junk
 from step_check import check_solution  # math consistency check between steps
+from fix_equals import fix_equals, solve_step
 
 # load pretrained TrOCR model and processor (only once, for all photos)
 processor = TrOCRProcessor.from_pretrained("microsoft/trocr-base-handwritten")
@@ -81,6 +83,12 @@ with open("results.csv", "w", newline="") as f:
             math_lines.append(math_text.replace(" ", "").replace("X", "x"))
             confs.append(conf)  # mean confidence for the whole line
             lowest_confs.append(lowest)  # confidence of its least confident token
+
+        # fix any missing equals signs and solve each step
+        prev = None
+        for i in range(len(math_lines)):
+            math_lines[i] = fix_equals(math_lines[i], prev)  # repair missing =
+            prev = solve_step(math_lines[i]) or prev  # this step's answer, for the next step
 
         # check each step against the previous one (using the math-only reading)
         labels = check_solution(math_lines, lowest_confs)
