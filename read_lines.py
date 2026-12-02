@@ -5,7 +5,7 @@
 # and saves everything to results.csv
 # usage: put all photos in data/ (e.g. 1.jpg, 2.jpg, ... 20.jpg), then run: python read_lines.py
 
-
+from choose import choose_and_label
 import glob  # python library for finding files that match a pattern
 import re  # for sorting line_2 before line_10
 import csv  # for saving results.csv
@@ -44,6 +44,13 @@ def read_line(pixel_values, math_only=False):
     return text, probs.mean().item(), probs.min().item()
 
 
+#get the top few guesses
+def read_guesses(pixel_values, k=5):
+    """TrOCR's top k math-only guesses for one line"""
+    out = model.generate(pixel_values, max_new_tokens=50, num_beams=k, num_return_sequences=k,
+                         prefix_allowed_tokens_fn=only_math)
+    return processor.batch_decode(out, skip_special_tokens=True)
+
 def number_in(path):
     """pull the number out of a name, so sol2 sorts before sol10"""
     nums = re.findall(r"\d+", os.path.basename(path))
@@ -67,7 +74,7 @@ with open("results.csv", "w", newline="") as f:
         subprocess.run([sys.executable, "segment.py", photo], check=True)
 
         line_paths = sorted(glob.glob("output/line_*.jpg"), key=number_in)
-        raws, cleaned_lines, math_lines, confs, lowest_confs = [], [], [], [], []
+        raws, cleaned_lines, math_lines, confs, lowest_confs, guesses = [], [], [], [], [], []
 
         for path in line_paths:
             img = Image.open(path).convert("RGB")
@@ -83,15 +90,15 @@ with open("results.csv", "w", newline="") as f:
             math_lines.append(math_text.replace(" ", "").replace("X", "x"))
             confs.append(conf)  # mean confidence for the whole line
             lowest_confs.append(lowest)  # confidence of its least confident token
+            guesses.append(read_guesses(pixel_values))
 
-        # fix any missing equals signs and solve each step
-        prev = None
-        for i in range(len(math_lines)):
-            math_lines[i] = fix_equals(math_lines[i], prev)  # repair missing =
-            prev = solve_step(math_lines[i]) or prev  # this step's answer, for the next step
+        # 
+        results = choose_and_label(guesses)
+        math_lines = [r[0] for r in results]  # chosen reading per line
+        labels = [r[1] for r in results]
 
         # check each step against the previous one (using the math-only reading)
-        labels = check_solution(math_lines, lowest_confs)
+        # labels = check_solution(math_lines, lowest_confs)
 
         print(f"\n{name}:")
         for i in range(len(line_paths)):

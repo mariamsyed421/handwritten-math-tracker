@@ -1,25 +1,25 @@
 photo,line,raw,cleaned,math_only,conf,lowest,step_check
-1.jpeg,0,3Xt2C 1/,3x+2C1/,3x42=11,0.74,0.51,OK
-1.jpeg,1,BX-Q,Bx=Q,3x=9,0.83,0.45,"likely OCR error (inconsistent, low confidence 0.45)"
-1.jpeg,2,"X "" 3.","x""3=",x=3,0.86,0.48,"likely OCR error (inconsistent, low confidence 0.48)"
-2.jpeg,0,5x-/ 3.2.,5x-/3.2=,5x-/3/2,0.81,0.53,OCR error (could not read as an equation)
-2.jpeg,1,sX-LS,5x=L5,5x=15,0.73,0.62,OK
-2.jpeg,2,X i 3.,xi3=,x)3,0.84,0.52,OCR error (could not read as an equation)
-3.jpeg,0,U X-B.Y,Ux-B=Y,4x=824,0.69,0.24,OK
-3.jpeg,1,U.X i.2,U.xi=2,11x)2,0.71,0.48,OCR error (could not read as an equation)
-3.jpeg,2,X 23,x23,x23,0.83,0.50,OCR error (could not read as an equation)
-4.jpeg,0,XF 9.13,xF9=13,x-x49=13,0.72,0.52,OK
-4.jpeg,1,"X "" Y","x""Y",x=4,0.75,0.50,"likely OCR error (inconsistent, low confidence 0.50)"
-5.jpeg,0,X-G.B.,x-G.B=,x-6=3,0.79,0.53,OK
-5.jpeg,1,X --2,x-=2,x=-2,0.70,0.46,"likely OCR error (inconsistent, low confidence 0.46)"
-6.jpeg,0,4X4 7. -,4x47.=,4x47--,0.79,0.39,OCR error (could not read as an equation)
-6.jpeg,1,4 x. 5 6.,4x.56=,4x5/6,0.73,0.32,OCR error (could not read as an equation)
+1.jpeg,0,3Xt2C 1/,3x+2C1/,3x+2 - 1 ),0.74,0.51,OCR error (could not read as an equation)
+1.jpeg,1,BX-Q,Bx=Q,3x=9,0.83,0.45,OK
+1.jpeg,2,"X "" 3 .","x""3=",x=3,0.86,0.48,OK
+2.jpeg,0,5x-/ 3.2.,5x-/3.2=,5x-/ 3/2,0.81,0.53,OCR error (could not read as an equation)
+2.jpeg,1,sX-LS,5x=L5,5x=1/5,0.73,0.62,OK
+2.jpeg,2,X i 3 .,xi3=,X ) 3,0.84,0.52,OCR error (could not read as an equation)
+3.jpeg,0,U X-B.Y,Ux-B=Y,4x-/8 -4,0.69,0.24,OCR error (could not read as an equation)
+3.jpeg,1,U.X i.2,U.xi=2,11 X ) 2,0.71,0.48,OCR error (could not read as an equation)
+3.jpeg,2,X 23,x23,X 23,0.83,0.50,OCR error (could not read as an equation)
+4.jpeg,0,XF 9.13,xF9=13,X1 9 x13,0.73,0.51,OCR error (could not read as an equation)
+4.jpeg,1,"X "" Y","x""Y",x=4,0.76,0.50,"OK (misread fixed, used guess #2)"
+5.jpeg,0,X-G.B.,x-G.B=,x-6=3,0.78,0.53,OK
+5.jpeg,1,X --2,x-=2,x=-2,0.74,0.46,STUDENT error (does not follow from previous step)
+6.jpeg,0,4X4 7. -,4x47.=,4X4 7- -,0.80,0.44,OCR error (could not read as an equation)
+6.jpeg,1,4 x. 5 6.,4x.56=,4x=6,0.73,0.31,"OK (misread fixed, used guess #2)"
 6.jpeg,2,X-B.2,x-B=2,x=3/2,0.84,0.60,OK
-7.jpeg,0,3 x-p.o.,3x-p.0=,3x-)50,0.71,0.20,OCR error (could not read as an equation)
-7.jpeg,1,3x- -,3x-=,3x--,0.64,0.42,OCR error (could not read as an equation)
+7.jpeg,0,3 x-p.o.,3x-p.0=,3x=950,0.71,0.20,"OK (misread fixed, used guess #2)"
+7.jpeg,1,3x- -,3x-=,3x=-9,0.64,0.42,STUDENT error (does not follow from previous step)
 7.jpeg,2,X - - 3,x-=3,x=-3,0.77,0.53,OK
-8.jpeg,0,62X 510,62x510,62x510,0.54,0.23,OCR error (could not read as an equation)
-8.jpeg,1,X I.S,x1=5,x55,0.71,0.24,OCR error (could not read as an equation)
-10.jpg,0,2 x t 4-10,2x+4=10,2x-4=10,0.74,0.33,"likely OCR error (inconsistent, low confidence 0.33)"
-10.jpg,1,2x. 6,2x=6,2x=x,0.71,0.36,"likely OCR error (inconsistent, low confidence 0.36)"
+8.jpeg,0,62X 510,62x510, -2X 1/0,0.54,0.26,OCR error (could not read as an equation)
+8.jpeg,1,X I.S,x1=5,x=5,0.71,0.24,"OK (misread fixed, used guess #2)"
+10.jpg,0,2 x t 4-10,2x+4=10,2x+4=10,0.74,0.33,"OK (misread fixed, used guess #3)"
+10.jpg,1,2x. 6,2x=6,2x=6,0.71,0.36,OK
 10.jpg,2,X _ 3,x=3,x=3,0.87,0.51,OK
