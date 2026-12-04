@@ -18,9 +18,24 @@ from step_check import check_solution  # math consistency check between steps
 from fix_equals import fix_equals, solve_step
 
 # load pretrained TrOCR model and processor (only once, for all photos)
-processor = TrOCRProcessor.from_pretrained("microsoft/trocr-base-handwritten")
-model = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-base-handwritten")
+#processor = TrOCRProcessor.from_pretrained("microsoft/trocr-base-handwritten")
+#model = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-base-handwritten")
+processor = TrOCRProcessor.from_pretrained("fhswf/TrOCR_Math_handwritten")
+model = VisionEncoderDecoderModel.from_pretrained("fhswf/TrOCR_Math_handwritten")
+
+# fix for older math TrOCR: rebuild the position embedding that doesn't load in new transformers
+from transformers.models.trocr.modeling_trocr import TrOCRSinusoidalPositionalEmbedding
+dec = model.decoder.model.decoder
+if not model.decoder.config.use_learned_position_embeddings:
+    dec.embed_positions = TrOCRSinusoidalPositionalEmbedding(
+        model.decoder.config.max_position_embeddings + dec.padding_idx + 1,
+        model.decoder.config.hidden_size,
+        dec.padding_idx,
+    )
+
 model.config.vocab_size = model.config.decoder.vocab_size  # fix: needed for compute_transition_scores on older transformers
+
+
 
 # NEW: list of tokens TrOCR is allowed to output in "math only" mode
 MATH_CHARS = set("0123456789xX+-=/()^ ")
@@ -45,7 +60,7 @@ def read_line(pixel_values, math_only=False):
 
 
 #get the top few guesses
-def read_guesses(pixel_values, k=5):
+def read_guesses(pixel_values, k=3):
     """TrOCR's top k math-only guesses for one line"""
     out = model.generate(pixel_values, max_new_tokens=50, num_beams=k, num_return_sequences=k,
                          prefix_allowed_tokens_fn=only_math)
@@ -62,6 +77,10 @@ photos = sorted(
     [p for p in glob.glob("data/*") if p.lower().endswith((".jpg", ".jpeg", ".png"))],
     key=number_in,
 )
+
+#remove this
+if len(sys.argv) > 1:
+    photos = sys.argv[1:]  # only the photos given on the command line
 
 with open("results.csv", "w", newline="") as f:
     writer = csv.writer(f)
