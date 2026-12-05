@@ -35,7 +35,11 @@ def choose_and_label(all_guesses):
                for i in range(len(all_guesses))]
     prev = None
     for i, (text, sols, rank) in zip(readable, best or []):
-        if prev is None or sols == prev:
+        if prev is None and i > 0:
+            # NEW: the lines before this one (including the problem itself) couldn't be read,
+            # so there is nothing to check this step against. Don't call it OK; flag it for review.
+            label = "UNVERIFIED (earlier step unreadable, needs review)"
+        elif prev is None or sols == prev:
             label = "OK" if rank == 0 else f"OK (misread fixed, used guess #{rank + 1})"
         else:
             label = "STUDENT error (does not follow from previous step)"
@@ -50,6 +54,8 @@ if __name__ == "__main__":
         "7.jpeg student error (3x-9=0 -> 3x=-9 -> x=-3)": [["3x-)50", "3x-9=0"], ["3x--", "3x=-9"], ["x=-3"]],
         "10.jpg correct, misreads (2x+4=10 -> 2x=6 -> x=3)": [["2x-4=10", "2x+4=10"], ["2x=x", "2x=6"], ["x=3"]],
         "correct, top guesses right": [["2x+4=10"], ["2x=6"], ["x=3"]],
+        "NEW: problem unreadable, then student error": [["???", "q?"], ["2x=14"], ["x=7"]],
+        "NEW: middle line unreadable, error still caught": [["2x+4=10"], ["???"], ["2x=14"], ["x=7"]],
     }
     for name, guesses in tests.items():
         print(name)
