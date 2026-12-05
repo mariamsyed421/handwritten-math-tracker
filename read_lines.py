@@ -22,6 +22,7 @@ from fix_equals import fix_equals, solve_step
 MODELS = {
     "trocr": "microsoft/trocr-base-handwritten",  # general English handwriting
     "math": "fhswf/TrOCR_Math_handwritten",       # fine-tuned on handwritten math (MathWriting), outputs LaTeX
+    "ours": "models/trocr_math_ours",             # our fine-tuned TrOCR (trained in Colab)
 }
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "trocr"
 if MODEL not in MODELS:
@@ -33,6 +34,17 @@ IS_MATH_MODEL = MODEL == "math"
 processor = TrOCRProcessor.from_pretrained(MODELS[MODEL])
 model = VisionEncoderDecoderModel.from_pretrained(MODELS[MODEL])
 model.config.vocab_size = model.config.decoder.vocab_size  # fix: needed for compute_transition_scores on older transformers
+
+
+# fix for older math TrOCR: rebuild the position embedding that doesn't load in new transformers
+from transformers.models.trocr.modeling_trocr import TrOCRSinusoidalPositionalEmbedding
+dec = model.decoder.model.decoder
+if not model.decoder.config.use_learned_position_embeddings:
+    dec.embed_positions = TrOCRSinusoidalPositionalEmbedding(
+        model.decoder.config.max_position_embeddings + dec.padding_idx + 1,
+        model.decoder.config.hidden_size,
+        dec.padding_idx,
+    )
 
 # list of tokens regular TrOCR is allowed to output in "math only" mode
 # (not used for the math model, since its LaTeX needs characters like \ { })
@@ -84,7 +96,7 @@ def read_line(pixel_values, math_only=False):
 
 
 # get the top few guesses
-def read_guesses(pixel_values, k=5):
+def read_guesses(pixel_values, k=3 if IS_MATH_MODEL else 5): #changed to be top 3 for speed
     """the model's top k guesses for one line, as plain math"""
     out = model.generate(pixel_values, max_new_tokens=50, num_beams=k, num_return_sequences=k,
                          prefix_allowed_tokens_fn=None if IS_MATH_MODEL else only_math)
