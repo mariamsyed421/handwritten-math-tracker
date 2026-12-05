@@ -11,7 +11,7 @@ def readable_options(guesses):
     options = []
     for rank, g in enumerate(guesses):
         text = fix_equals(g.replace(" ", "").replace("X", "x"))
-        if text.count("x") != 1 or re.search(r"x\d", text):
+        if re.search(r"x\d|xx", text):
             continue  # a step here has exactly one x, and never a digit right after it (like x49)
         sols = solve_step(text)
         if sols and text not in [o[0] for o in options]:

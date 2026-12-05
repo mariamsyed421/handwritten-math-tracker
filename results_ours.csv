@@ -1,0 +1,118 @@
+photo,line,trocr_raw,trocr_mathonly_choose,conf,lowest_conf,step_check
+1.jpeg,0,3x+2=11,3x+2=11,1.00,1.00,OK
+1.jpeg,1,3x=9,3x=9,1.00,1.00,OK
+1.jpeg,2,x=3,x=3,1.00,1.00,OK
+2.jpeg,0,5x-3=12,5x-3=12,1.00,1.00,OK
+2.jpeg,1,5x=15,5x=15,1.00,0.99,OK
+2.jpeg,2,x=3,x=3,1.00,1.00,OK
+3.jpeg,0,4x-8=4,4x-8=4,1.00,1.00,OK
+3.jpeg,1,4x=12,4x=12,1.00,1.00,OK
+3.jpeg,2,x=3,x=3,1.00,1.00,OK
+4.jpeg,0,x+9=13,x+9=13,0.99,0.95,OK
+4.jpeg,1,x=4,x=4,1.00,1.00,OK
+5.jpeg,0,x-6=3,x-6=3,1.00,1.00,OK
+5.jpeg,1,x=-2,x=-2,1.00,1.00,STUDENT error (does not follow from previous step)
+6.jpeg,0,4x+7=11,4x+7=11,0.95,0.75,OK
+6.jpeg,1,(x=6,(x)=6,0.83,0.47,STUDENT error (does not follow from previous step)
+6.jpeg,2,x=3/2,x=3/2,0.99,0.96,STUDENT error (does not follow from previous step)
+7.jpeg,0,3x-9=0,3x-9=0,1.00,0.99,OK
+7.jpeg,1,3x=-9,3x=-9,1.00,1.00,STUDENT error (does not follow from previous step)
+7.jpeg,2,x=-3,x=-3,1.00,1.00,OK
+8.jpeg,0,-2x=10,-2x=10,1.00,0.98,OK
+8.jpeg,1,x=5,x=-5,1.00,1.00,"OK (misread fixed, used guess #2)"
+10.jpg,0,2x+4=10,2x+4=10,1.00,1.00,OK
+10.jpg,1,2x=6,2x=6,1.00,1.00,OK
+10.jpg,2,x=3,x=3,1.00,1.00,OK
+11.jpeg,0,2x+3=11,2x+3=11,1.00,1.00,OK
+11.jpeg,1,2x=8,2x=8,1.00,1.00,OK
+11.jpeg,2,x=4,x=4,1.00,1.00,OK
+12.jpeg,0,5x-4=16,5x-4=16,1.00,1.00,OK
+12.jpeg,1,5x=20,5x=20,1.00,1.00,OK
+12.jpeg,2,x=4,x=4,1.00,1.00,OK
+13.jpeg,0,x+7=12,x+7=12,1.00,1.00,OK
+13.jpeg,1,x=5,x=5,1.00,1.00,OK
+14.jpeg,0,4x+4=20,4x+4=20,0.96,0.75,OK
+14.jpeg,1,4x=24,4x=24,1.00,1.00,STUDENT error (does not follow from previous step)
+14.jpeg,2,x=6,x=6,1.00,1.00,OK
+15.jpeg,0,2x-6=8,2x-6=8,1.00,1.00,OK
+15.jpeg,1,2x=2,2x=2,1.00,1.00,STUDENT error (does not follow from previous step)
+15.jpeg,2,x=11,x=1,1.00,1.00,"OK (misread fixed, used guess #2)"
+16.jpeg,0,3x+6=0,3x+6=0,1.00,0.99,OK
+16.jpeg,1,3x+6=-6,3x=-6,0.94,0.55,"OK (misread fixed, used guess #3)"
+16.jpeg,2,x=-2,x=-2,1.00,1.00,OK
+17.jpeg,0,6x-2=10,6x-2=10,1.00,1.00,OK
+17.jpeg,1,6x=12,6x=12,1.00,1.00,OK
+17.jpeg,2,x=2,x=2,1.00,1.00,OK
+18.jpeg,0,3x-4=9,3x-4=9,0.98,0.88,OK
+18.jpeg,1,x=5,x=5,1.00,1.00,STUDENT error (does not follow from previous step)
+19.jpeg,0,5x=25,5x=25,1.00,1.00,OK
+19.jpeg,1,x=20,x=20,1.00,1.00,STUDENT error (does not follow from previous step)
+20.jpeg,0,3x+2=14,3x+2=14,1.00,0.99,OK
+20.jpeg,1,3x=12,3x=12,1.00,1.00,OK
+20.jpeg,2,x=9,x=9,1.00,1.00,STUDENT error (does not follow from previous step)
+21.jpg,0,2x+3+4x=27,2x+3+4x=27,1.00,1.00,OCR error (could not read as an equation)
+21.jpg,1,6x+3=27,6x+3=27,0.98,0.85,OK
+21.jpg,2,6x=24,6x=24,0.99,0.96,OK
+21.jpg,3,x=4,x=4,1.00,1.00,OK
+22.jpg,0,3(x+2)-5=16,3(x+2)-5=16,1.00,0.97,OK
+22.jpg,1,3x+1=16,3x+1=16,0.98,0.91,OK
+22.jpg,2,7x+13,7x=13,0.97,0.85,STUDENT error (does not follow from previous step)
+22.jpg,3,x=5,x=5,1.00,1.00,STUDENT error (does not follow from previous step)
+23.jpg,0,5x-2+4=32,5x-2+4=32,1.00,0.97,OK
+23.jpg,1,6x+2=32,6x+2=32,0.95,0.64,STUDENT error (does not follow from previous step)
+23.jpg,2,6x=30,6x=30,1.00,1.00,OK
+23.jpg,3,x=3,x=5,1.00,1.00,"OK (misread fixed, used guess #2)"
+24.jpg,0,4(x-1)-2x-2=20,4(x-1)-2x=20,0.91,0.33,OCR error (could not read as an equation)
+24.jpg,1,6x-4=20,6x-4=20,1.00,1.00,OK
+24.jpg,2,5x=24,6x=24,1.00,1.00,"OK (misread fixed, used guess #2)"
+24.jpg,3,x=4,x=4,1.00,1.00,OK
+25.jpg,0,3(2x-1)-4=25,3(2x-1)-4=25,0.99,0.93,OK
+25.jpg,1,6x+1=25,6x+1=25,1.00,1.00,STUDENT error (does not follow from previous step)
+25.jpg,2,6x=24,6x=24,1.00,0.99,OK
+25.jpg,3,x=4,x=4,1.00,1.00,OK
+26.jpg,0,3(x+2)-5=16,3(x+2)-5=16,1.00,1.00,OK
+26.jpg,1,3x+2)-5=16,3x+2+5=16,0.98,0.84,STUDENT error (does not follow from previous step)
+26.jpg,2,3x-3=1,3x-3=-1,0.93,0.66,STUDENT error (does not follow from previous step)
+26.jpg,3,3x-1=17,3x-1=1,0.83,0.42,"OK (misread fixed, used guess #2)"
+26.jpg,4,x=14/3,x=14/3,1.00,0.97,STUDENT error (does not follow from previous step)
+27.jpg,0,2(3)-1x+1)=23,2(3)-1x+1)=23,0.87,0.57,OCR error (could not read as an equation)
+27.jpg,1,6x-8-2=15,6x-8-2=15,0.98,0.82,OK
+27.jpg,2,5x-6=15,5x-6=15,0.99,0.92,STUDENT error (does not follow from previous step)
+27.jpg,3,5x=21,5x=21,1.00,1.00,OK
+27.jpg,4,x=21/5,x=21/5,0.99,0.91,OK
+28.jpg,0,2x+3+4x=27,2x+3+4x=27,1.00,1.00,OCR error (could not read as an equation)
+28.jpg,1,6x+3=27,6x+3=27,1.00,1.00,OK
+28.jpg,2,6x-30,6x=30,1.00,1.00,STUDENT error (does not follow from previous step)
+28.jpg,3,x=5,x=5,1.00,1.00,OK
+29.jpg,0,x/2+3=10,x/2+3=10,1.00,1.00,OK
+29.jpg,1,x/5=10,x/5=10,0.93,0.57,STUDENT error (does not follow from previous step)
+29.jpg,2,x=30,x=50,0.84,0.36,"OK (misread fixed, used guess #4)"
+30.jpg,0,(x+4)/3=8,(x+4)/3=8,0.97,0.80,OK
+30.jpg,1,(x+4)/2=5,(x+4)/2=5,1.00,0.96,STUDENT error (does not follow from previous step)
+30.jpg,2,x+4+2=6,x+4+2=6,1.00,0.99,STUDENT error (does not follow from previous step)
+30.jpg,3,x-1-1=3,x-1=-1,0.89,0.43,"OK (misread fixed, used guess #3)"
+31.jpeg,0,x+6=10,x+6=10,0.97,0.91,OK
+31.jpeg,1,-x=-7-1--------------------------------------------,-x=-7=-1,0.36,0.23,OCR error (could not read as an equation)
+32.jpeg,0,1.x)=7,x/1=7,0.53,0.28,OK
+32.jpeg,1,1+x)=1,1+x)=11,0.77,0.58,OCR error (could not read as an equation)
+32.jpeg,2,1x+1=15,1x+1=15,0.97,0.85,STUDENT error (does not follow from previous step)
+32.jpeg,3,6/1=1,x/1=1,0.60,0.36,STUDENT error (does not follow from previous step)
+32.jpeg,4,=23,x=23,0.85,0.57,STUDENT error (does not follow from previous step)
+32.jpeg,5,1.1,1x-1=11,0.74,0.40,STUDENT error (does not follow from previous step)
+32.jpeg,6,1/x)=1/1)x,x/x)/1)/1=x,0.40,0.16,OCR error (could not read as an equation)
+33.jpeg,0,6x+9)/6x=18,6x/9x)=18,0.74,0.44,OCR error (could not read as an equation)
+33.jpeg,1,x=12,x=12,1.00,1.00,OK
+34.jpeg,0,5x/3,5x=13,0.98,0.93,"OK (misread fixed, used guess #4)"
+34.jpeg,1,2x+1=8,2x+1=8,0.87,0.31,STUDENT error (does not follow from previous step)
+34.jpeg,2,2x+4=4,2x+4=4,0.88,0.36,STUDENT error (does not follow from previous step)
+34.jpeg,3,x=x=1,x=1,0.80,0.46,STUDENT error (does not follow from previous step)
+35.jpeg,0,3x-3,3x=3,0.98,0.89,OK
+35.jpeg,1,3/2,3/2,0.85,0.42,OCR error (could not read as an equation)
+35.jpeg,2,x=15,x=15,0.99,0.97,STUDENT error (does not follow from previous step)
+35.jpeg,3,x=5,x=5,1.00,1.00,STUDENT error (does not follow from previous step)
+36.jpeg,0,(2x+4=6,6x+4=6,0.90,0.53,"OK (misread fixed, used guess #2)"
+36.jpeg,1,2x=2,2x=2,1.00,1.00,STUDENT error (does not follow from previous step)
+36.jpeg,2,1.x=11,1+x=11,0.80,0.54,STUDENT error (does not follow from previous step)
+37.jpeg,0,5x+5=30,5x+5=30,1.00,1.00,OK
+37.jpeg,1,5x=35,5x=35,0.95,0.75,STUDENT error (does not follow from previous step)
+37.jpeg,2,x=7,x=7,1.00,1.00,OK
